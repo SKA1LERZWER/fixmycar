@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<!--
+  FixMyCar — одностраничный сайт (финальная версия).
+  Запуск: сохраните файл как index.html и откройте в браузере — всё работает без сервера.
+  Фото: положите рядом папку assets/ с файлами yard.webp, gate.webp, workshop.webp
+  (конвертация jpg → webp: squoosh.app). Пока фото нет — на их месте аккуратные заглушки.
+  Карта: центр и метка жёстко заданы координатами объекта 55.597072, 37.358588
+  (Московский, ул. Хабарова, вл9, стр. 3) — центр Москвы больше не подставится.
+-->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixMyCar — автотехцентр в Московском | Ремонт без сюрпризов</title>
+<meta name="description" content="FixMyCar — мультибрендовый автосервис в Московском (ул. Хабарова, вл9). Ремонт двигателя, ходовой, кузова, шиномонтаж. Рейтинг 5,0 на Яндекс.Картах. Цену и сроки согласуем до начала работ.">
+<meta property="og:title" content="FixMyCar — автотехцентр в Московском">
+<meta property="og:description" content="Ремонт без сюрпризов: цену и сроки согласуем до начала работ. Рейтинг 5,0 · 132 оценки на Яндекс.Картах.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"FixMyCar","telephone":"+79166810289","url":"https://fixmycar.site","address":{"@type":"PostalAddress","streetAddress":"ул. Хабарова, вл9, стр. 3, бокс 3","addressLocality":"Москва, Московский","postalCode":"108813","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":55.597072,"longitude":37.358588},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"17:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","ratingCount":"132"},"sameAs":"https://yandex.ru/maps/org/fixmycar/12194306022/"}
+</script>
+<style>
+:root{
+  --bg:#0b0d10; --bg2:#101318; --panel:#14181f; --line:#232a34;
+  --txt:#eef2f6; --mut:#93a0af; --acc:#ff7a1a; --acc2:#ffb347;
+  --grad:linear-gradient(92deg,#ff7a1a,#ffb347);
+  --r:18px; --shadow:0 20px 60px rgba(0,0,0,.45);
+  --font-d:'Unbounded',sans-serif; --font-b:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;scrollbar-color:#3a4552 #0b0d10;scrollbar-width:thin}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#0b0d10}
+::-webkit-scrollbar-thumb{background:#2a323d;border-radius:8px;border:2px solid #0b0d10}
+::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+body{background:var(--bg);color:var(--txt);font-family:var(--font-b);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--acc);color:#0b0d10}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{position:relative;padding:96px 0}
+h1,h2,h3{font-family:var(--font-d);line-height:1.15;font-weight:700}
+.h2{font-size:clamp(26px,4vw,44px);margin-bottom:14px}
+.h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:640px;font-size:17px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.kicker::before{content:"";width:34px;height:2px;background:var(--grad)}
+/* noise + checker */
+.noise{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.checker{height:22px;opacity:.07;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/22px 22px;animation:checkerMove 14s linear infinite}
+@keyframes checkerMove{to{background-position:220px 0}}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s;padding:18px 0}
+header.scrolled{background:rgba(11,13,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 0}
+.nav{display:flex;align-items:center;gap:28px}
+.logo{font-family:var(--font-d);font-weight:900;font-size:20px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo svg{width:26px;height:26px;stroke:var(--acc)}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{font-weight:600;font-size:14.5px;color:var(--mut);position:relative;padding:6px 0;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--txt)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-tel{font-weight:800;font-size:14.5px;border:1px solid var(--line);padding:10px 18px;border-radius:999px;transition:.3s;white-space:nowrap}
+.nav-tel:hover{border-color:var(--acc);color:var(--acc);box-shadow:0 0 24px rgba(255,122,26,.25)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer;position:relative;z-index:60}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--txt);transition:.35s;border-radius:2px}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+body.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.m-menu{position:fixed;inset:0;z-index:55;background:rgba(11,13,16,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:0 8%;gap:8px;clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .6s cubic-bezier(.7,0,.3,1);visibility:hidden}
+body.menu-open .m-menu{clip-path:circle(150% at calc(100% - 44px) 40px);visibility:visible}
+.m-menu a{font-family:var(--font-d);font-size:clamp(24px,7vw,38px);padding:10px 0;color:var(--txt);opacity:0;transform:translateY(24px);transition:.45s}
+body.menu-open .m-menu a{opacity:1;transform:none}
+.m-menu a:hover{color:var(--acc)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:15px;padding:16px 28px;border-radius:14px;border:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;will-change:transform}
+.btn-acc{background:var(--grad);color:#14100a;box-shadow:0 10px 34px rgba(255,122,26,.35)}
+.btn-acc:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(255,122,26,.5)}
+.btn-acc::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn-acc:hover::after{left:130%}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
+.btn svg{width:19px;height:19px;flex:none}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:150px 0 60px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.blob-1{width:520px;height:520px;background:radial-gradient(circle,rgba(255,122,26,.34),transparent 65%);top:-140px;right:-120px;transform:translate(calc(var(--mx,0)*30px),calc(var(--my,0)*30px))}
+.blob-2{width:420px;height:420px;background:radial-gradient(circle,rgba(255,179,71,.16),transparent 65%);bottom:-120px;left:-140px;transform:translate(calc(var(--mx,0)*-22px),calc(var(--my,0)*-22px))}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.badge .star{color:var(--acc2)}
+.badge b{color:var(--txt)}
+.hero h1{font-size:clamp(34px,5.6vw,66px);font-weight:900;margin:22px 0 18px;text-transform:uppercase}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--mut);font-size:17.5px;max-width:520px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;color:var(--mut);border:1px dashed var(--line);border-radius:999px;padding:7px 14px;display:inline-flex;gap:8px;align-items:center}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block;animation:pulseDot 1.8s infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.5)}55%{box-shadow:0 0 0 7px rgba(255,122,26,0)}}
+/* hero car svg */
+.car-stage{position:relative}
+.car-stage svg{width:100%;height:auto;overflow:visible}
+.car-body{stroke:var(--acc);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s cubic-bezier(.6,0,.3,1) forwards .35s}
+.car-glass{stroke:#5b6b7d;stroke-width:2.5;fill:rgba(91,107,125,.08);stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s ease forwards 1.3s}
+.car-detail{stroke:#3a4552;stroke-width:2.5;fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s ease forwards 1.7s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wheel{opacity:0;animation:appear .5s ease forwards .9s}
+.wheel .spin{transform-origin:center;transform-box:fill-box;animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes appear{to{opacity:1}}
+.road{stroke:#2a323d;stroke-width:3;stroke-dasharray:26 20;animation:road 1s linear infinite}
+@keyframes road{to{stroke-dashoffset:-46}}
+.speed{stroke:var(--acc2);stroke-width:3;stroke-linecap:round;opacity:0;animation:speed 1.3s ease-in-out infinite}
+.speed.s2{animation-delay:.25s}.speed.s3{animation-delay:.5s}
+@keyframes speed{0%{opacity:0;transform:translateX(14px)}35%{opacity:.85}100%{opacity:0;transform:translateX(-30px)}}
+.car-glow{position:absolute;inset:auto 8% -6% 8%;height:36px;background:radial-gradient(ellipse,rgba(255,122,26,.35),transparent 70%);filter:blur(14px);animation:glowPulse 2.4s ease-in-out infinite}
+@keyframes glowPulse{50%{opacity:.5}}
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-family:var(--font-d);font-size:15px;font-weight:700;letter-spacing:.14em;color:#5f6b79;padding:0 26px;white-space:nowrap;text-transform:uppercase}
+.marquee span b{color:var(--acc);font-weight:700;padding-right:26px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* stats */
+.stats{padding:70px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;position:relative;overflow:hidden;transition:.35s}
+.stat:hover{transform:translateY(-5px);border-color:rgba(255,122,26,.5)}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.stat:hover::before{transform:scaleX(1)}
+.stat .num{font-family:var(--font-d);font-size:clamp(30px,3.4vw,44px);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--mut);font-size:14px;font-weight:600;margin-top:6px}
+/* services */
+.srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.srv{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.srv:hover{transform:translateY(-8px);border-color:rgba(255,122,26,.55);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.srv::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.16),transparent 70%);top:-60px;right:-60px;opacity:0;transition:.4s}
+.srv:hover::after{opacity:1}
+.srv .ico{width:54px;height:54px;border-radius:14px;background:rgba(255,122,26,.1);border:1px solid rgba(255,122,26,.28);display:grid;place-items:center;margin-bottom:18px;transition:.35s}
+.srv:hover .ico{background:var(--grad);transform:rotate(-8deg) scale(1.06)}
+.srv .ico svg{width:26px;height:26px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.35s}
+.srv:hover .ico svg{stroke:#14100a}
+.srv h3{font-size:16.5px;margin-bottom:8px;font-weight:700}
+.srv p{color:var(--mut);font-size:14px}
+.srv-note{margin-top:22px;border:1px dashed var(--line);border-radius:var(--r);padding:18px 24px;color:var(--mut);font-size:14.5px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.srv-note a{color:var(--acc);font-weight:700;border-bottom:1px dashed rgba(255,122,26,.5)}
+/* why */
+.why{background:var(--bg2);border-block:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.why-list{display:flex;flex-direction:column;gap:8px;margin-top:26px}
+.why-item{display:flex;gap:18px;padding:18px;border-radius:14px;transition:.3s;border:1px solid transparent}
+.why-item:hover{background:var(--panel);border-color:var(--line);transform:translateX(8px)}
+.why-item .n{font-family:var(--font-d);font-weight:900;font-size:15px;color:var(--acc);min-width:44px;height:44px;border:1px solid rgba(255,122,26,.35);border-radius:12px;display:grid;place-items:center;background:rgba(255,122,26,.07)}
+.why-item h3{font-size:16px;margin-bottom:4px}
+.why-item p{color:var(--mut);font-size:14px}
+.why-visual{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/4.6;background:linear-gradient(160deg,#171c24,#0d1015)}
+.why-visual img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.why-visual .ph{position:absolute;inset:0;display:grid;place-items:center;color:#3d4855;font-size:14px;text-align:center;padding:20px}
+.float-card{position:absolute;left:20px;bottom:20px;right:20px;background:rgba(16,19,24,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:16px;animation:floatY 4s ease-in-out infinite}
+@keyframes floatY{50%{transform:translateY(-8px)}}
+.float-card .big{font-family:var(--font-d);font-weight:900;font-size:34px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.float-card small{color:var(--mut);font-size:13px;line-height:1.45;display:block}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:52px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:4%;right:4%;height:2px;background:var(--line)}
+.steps .line-fill{position:absolute;top:27px;left:4%;height:2px;background:var(--grad);width:0;transition:width 1.6s cubic-bezier(.6,0,.3,1) .3s;box-shadow:0 0 14px rgba(255,122,26,.6)}
+.steps.in .line-fill{width:92%}
+.step{position:relative;padding-top:0}
+.step .dot{width:54px;height:54px;border-radius:50%;background:var(--panel);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--font-d);font-weight:900;font-size:15px;color:var(--mut);position:relative;z-index:2;transition:.4s}
+.step:hover .dot{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 8px rgba(255,122,26,.12);transform:scale(1.08)}
+.step h3{font-size:15.5px;margin:18px 0 8px}
+.step p{color:var(--mut);font-size:13.5px}
+/* quote — стоимость без цифр, расчёт по запросу */
+.quote{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:38px;display:grid;grid-template-columns:1.4fr auto;gap:32px;align-items:center;position:relative;overflow:hidden}
+.quote::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.14),transparent 70%);top:-120px;right:-80px;pointer-events:none}
+.quote h3{font-size:20px;margin-bottom:10px}
+.quote p{color:var(--mut);font-size:15px;max-width:560px}
+.quote-cta{display:flex;flex-direction:column;gap:12px;position:relative}
+/* gallery */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.g-item{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:linear-gradient(160deg,#171c24,#0d1015);cursor:pointer}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.g-item:hover img{transform:scale(1.07)}
+.g-item .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(5,7,9,.9));font-size:13.5px;font-weight:700;transform:translateY(8px);opacity:.85;transition:.4s}
+.g-item:hover .cap{transform:none;opacity:1}
+.g-item .ph{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:#4a5665;font-size:13.5px;padding:24px;line-height:1.7}
+.g-item.noimg .ph{display:grid}
+.g-item.noimg .cap{display:none}
+/* reviews band */
+.rev-band{background:var(--bg2);border-block:1px solid var(--line);text-align:center}
+.stars{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.stars svg{width:34px;height:34px;fill:var(--acc2);filter:drop-shadow(0 0 12px rgba(255,179,71,.45));opacity:0;transform:scale(.3) rotate(-30deg)}
+.stars.in svg{animation:starPop .55s cubic-bezier(.34,1.56,.64,1) forwards}
+.stars.in svg:nth-child(2){animation-delay:.12s}.stars.in svg:nth-child(3){animation-delay:.24s}.stars.in svg:nth-child(4){animation-delay:.36s}.stars.in svg:nth-child(5){animation-delay:.48s}
+@keyframes starPop{to{opacity:1;transform:scale(1) rotate(0)}}
+.rev-band .big-rate{font-family:var(--font-d);font-weight:900;font-size:clamp(52px,8vw,88px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.rev-band p{color:var(--mut);margin:14px 0 28px}
+/* booking */
+.book-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.book-info h2{margin-bottom:14px}
+.book-perks{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.book-perks li{display:flex;gap:12px;align-items:flex-start;color:var(--mut);font-size:15px}
+.book-perks svg{width:20px;height:20px;stroke:var(--acc);flex:none;margin-top:3px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+form{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.field input,.field select,.field textarea{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--txt);transition:.3s;width:100%}
+.field textarea{resize:vertical;min-height:88px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,122,26,.14)}
+.field input.err{border-color:#ff4d4d;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+form small{color:var(--mut);font-size:12.5px;text-align:center}
+/* contacts */
+.ct-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;margin-top:44px;align-items:stretch}
+.ct-cards{display:flex;flex-direction:column;gap:14px}
+.ct{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.3s;align-items:flex-start}
+.ct:hover{border-color:rgba(255,122,26,.5);transform:translateX(6px)}
+.ct .ico{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(255,122,26,.1);border:1px solid rgba(255,122,26,.28);display:grid;place-items:center}
+.ct .ico svg{width:21px;height:21px;stroke:var(--acc);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ct h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);font-family:var(--font-b);font-weight:800;margin-bottom:4px}
+.ct p,.ct a{font-size:15.5px;font-weight:600}
+.ct a:hover{color:var(--acc)}
+.ct small{display:block;color:var(--mut);font-size:13px;font-weight:500;margin-top:3px}
+.map{border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;background:var(--panel)}
+.map iframe{width:100%;flex:1;min-height:380px;border:0;filter:grayscale(.35) contrast(1.02)}
+.map-actions{display:flex;gap:10px;flex-wrap:wrap;padding:14px;border-top:1px solid var(--line);background:var(--panel)}
+.map-btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;transition:.3s}
+.map-btn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+.map-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:44px 0 30px}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.ft-links{display:flex;gap:22px;flex-wrap:wrap}
+.ft-links a{color:var(--mut);font-size:14px;font-weight:600}
+.ft-links a:hover{color:var(--acc)}
+.ft-bottom{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#5f6b79;font-size:12.5px}
+/* floating buttons */
+.fab-wa{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 34px rgba(37,211,102,.4);transition:transform .3s}
+.fab-wa:hover{transform:scale(1.1)}
+.fab-wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.6);animation:waPulse 2s infinite}
+@keyframes waPulse{to{transform:scale(1.55);opacity:0}}
+.fab-wa svg{width:30px;height:30px;fill:#fff}
+.to-top{position:fixed;right:26px;bottom:94px;z-index:40;width:50px;height:50px;border-radius:50%;background:var(--panel);border:1px solid var(--line);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.35s;transform:translateY(12px)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top svg.arr{width:18px;height:18px;stroke:var(--txt);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.to-top svg.ring{position:absolute;inset:-1px;width:52px;height:52px;transform:rotate(-90deg)}
+.to-top .ring circle{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:151;stroke-linecap:round}
+/* toast */
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,140%);z-index:70;background:var(--panel);border:1px solid rgba(255,122,26,.5);color:var(--txt);padding:15px 24px;border-radius:14px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.2,.8,.2,1);max-width:90%;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+/* responsive */
+@media(max-width:1024px){
+  .srv-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:28px}
+  .steps::before,.steps .line-fill{display:none}
+  .quote{grid-template-columns:1fr}
+  .quote-cta{flex-direction:row;flex-wrap:wrap}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .why-grid,.book-grid,.ct-grid{grid-template-columns:1fr;gap:40px}
+  .why-visual{aspect-ratio:16/10}
+}
+@media(max-width:720px){
+  section{padding:70px 0}
+  .nav-links,.nav-tel{display:none}
+  .burger{display:block}
+  .gal-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .fab-wa{right:16px;bottom:16px}
+  .to-top{right:20px;bottom:86px}
+}
+@media(max-width:480px){.srv-grid,.stats-grid,.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .car-body,.car-glass,.car-detail{stroke-dashoffset:0}
+  .wheel,.stars svg{opacity:1;transform:none}
+  .steps .line-fill{width:92%}
+}
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="FixMyCar — на главную">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6L14.5 12l-2.5-2.5 2.7-3.2z"/></svg>
+      FIX<b>MY</b>CAR
+    </a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#why">Почему мы</a>
+      <a href="#process">Как работаем</a>
+      <a href="#prices">Стоимость</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="nav-tel" href="tel:+79166810289">+7 (916) 681-02-89</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="m-menu" id="mMenu" aria-label="Мобильное меню">
+  <a href="#services" style="transition-delay:.1s">Услуги</a>
+  <a href="#why" style="transition-delay:.17s">Почему мы</a>
+  <a href="#process" style="transition-delay:.24s">Как работаем</a>
+  <a href="#prices" style="transition-delay:.31s">Стоимость</a>
+  <a href="#booking" style="transition-delay:.38s">Записаться</a>
+  <a href="#contacts" style="transition-delay:.45s">Контакты</a>
+  <a href="tel:+79166810289" style="transition-delay:.52s;color:var(--acc)">+7 (916) 681-02-89</a>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge reveal"><span class="star">★</span> <b>5,0</b> на Яндекс.Картах · 132 оценки</span>
+        <h1 class="reveal" style="--d:.08s">Ремонт<br>без <span class="grad">сюрпризов</span></h1>
+        <p class="lead reveal" style="--d:.16s">Мультибрендовый автотехцентр FixMyCar в Московском. Цену и сроки согласуем <b>до начала работ</b>, дополнительные работы — только с вашего согласия.</p>
+        <div class="hero-cta reveal" style="--d:.24s">
+          <a class="btn btn-acc magnetic" href="https://wa.me/79296459609?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20FixMyCar." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+            Записаться в WhatsApp
+          </a>
+          <a class="btn btn-ghost magnetic" href="tel:+79166810289">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            Позвонить
+          </a>
+        </div>
+        <div class="hero-meta reveal" style="--d:.32s">
+          <span class="chip"><i></i> пн–пт 10:00–19:00 · по записи</span>
+          <span class="chip"><i></i> ул. Хабарова, вл9 · ворота №3</span>
+        </div>
+      </div>
+      <div class="car-stage reveal" style="--d:.2s" aria-hidden="true">
+        <svg viewBox="0 0 640 240">
+          <line class="speed s1" x1="18" y1="120" x2="70" y2="120"/>
+          <line class="speed s2" x1="6" y1="145" x2="66" y2="145"/>
+          <line class="speed s3" x1="26" y1="170" x2="72" y2="170"/>
+          <path class="car-body" pathLength="1" d="M96 176 C104 156 118 148 142 143 L176 136 C204 104 240 86 292 84 L352 84 C404 86 442 104 478 134 L540 142 C570 147 588 154 592 164 L592 176 C592 183 587 188 580 188 L556 188 A36 36 0 0 0 486 188 L226 188 A36 36 0 0 0 156 188 L108 188 C99 188 93 183 96 176 Z"/>
+          <path class="car-glass" pathLength="1" d="M196 132 L228 98 L302 96 L302 132 Z"/>
+          <path class="car-glass" pathLength="1" d="M318 96 L354 96 C394 98 424 112 452 132 L318 132 Z"/>
+          <path class="car-detail" pathLength="1" d="M310 96 L310 186 M236 152 L262 152 M368 152 L394 152"/>
+          <g class="wheel"><g class="spin">
+            <circle cx="191" cy="188" r="27" fill="#0b0d10" stroke="#eef2f6" stroke-width="3"/>
+            <circle cx="191" cy="188" r="9" fill="none" stroke="#ff7a1a" stroke-width="3"/>
+            <path d="M191 165 V179 M191 197 V211 M168 188 H182 M200 188 H214 M175 172 L184 181 M198 195 L207 204 M207 172 L198 181 M184 195 L175 204" stroke="#5b6b7d" stroke-width="2.5" stroke-linecap="round"/>
+          </g></g>
+          <g class="wheel"><g class="spin">
+            <circle cx="521" cy="188" r="27" fill="#0b0d10" stroke="#eef2f6" stroke-width="3"/>
+            <circle cx="521" cy="188" r="9" fill="none" stroke="#ff7a1a" stroke-width="3"/>
+            <path d="M521 165 V179 M521 197 V211 M498 188 H512 M530 188 H544 M505 172 L514 181 M528 195 L537 204 M537 172 L528 181 M514 195 L505 204" stroke="#5b6b7d" stroke-width="2.5" stroke-linecap="round"/>
+          </g></g>
+          <line class="road" x1="10" y1="224" x2="630" y2="224"/>
+        </svg>
+        <div class="car-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- бегущая строка -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span><b>✦</b>Диагностика</span><span><b>✦</b>Двигатель</span><span><b>✦</b>Ходовая</span><span><b>✦</b>Тормоза</span><span><b>✦</b>Замена масла</span><span><b>✦</b>Кузов и покраска</span><span><b>✦</b>Шиномонтаж</span><span><b>✦</b>Перетяжка салона</span><span><b>✦</b>Тюнинг</span>
+    </div>
+  </div>
+
+  <!-- цифры -->
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat reveal"><div class="num"><span data-count="5" data-dec="1">0</span></div><div class="lbl">рейтинг на Яндекс.Картах</div></div>
+      <div class="stat reveal" style="--d:.1s"><div class="num"><span data-count="132">0</span></div><div class="lbl">оценок от клиентов</div></div>
+      <div class="stat reveal" style="--d:.2s"><div class="num"><span data-count="54">0</span></div><div class="lbl">отзывов на Яндексе</div></div>
+      <div class="stat reveal" style="--d:.3s"><div class="num"><span data-count="100">0</span>%</div><div class="lbl">работ согласуем заранее</div></div>
+    </div>
+  </section>
+
+  <!-- услуги -->
+  <section id="services">
+    <div class="wrap">
+      <span class="kicker reveal">Что мы делаем</span>
+      <h2 class="h2 reveal">Полный спектр <em>услуг</em></h2>
+      <p class="sub reveal">От замены масла до кузовного ремонта — беремся и за типовые, и за нестандартные задачи. Знаем характерные «болячки» разных моделей.</p>
+      <div class="srv-grid">
+        <article class="srv reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 9h3l2-2h5l2 2h2v3h2v4h-2v2H8l-2-2H4v-4H2V9h3zM12 3v4M9 3h6"/></svg></div><h3>Ремонт двигателя</h3><p>Бензиновые и дизельные моторы: диагностика, поиск причины, ремонт.</p></article>
+        <article class="srv reveal" style="--d:.08s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v3M12 19v3M8 5h8M8 19h8M9 5c4 1.5-4 2.5 0 4s-4 2.5 0 4-4 2.5 0 4M15 5c-4 1.5 4 2.5 0 4s4 2.5 0 4 4 2.5 0 4"/></svg></div><h3>Ходовая и подвеска</h3><p>Стойки, рычаги, сайлентблоки, ступицы. Устраним стуки и уводы.</p></article>
+        <article class="srv reveal" style="--d:.16s"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2M7 7l1.5 1.5M15.5 15.5 17 17M17 7l-1.5 1.5M8.5 15.5 7 17"/></svg></div><h3>Тормозная система</h3><p>Замена колодок и дисков, обслуживание суппортов, тормозная жидкость.</p></article>
+        <article class="srv reveal" style="--d:.24s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></div><h3>Замена масла и ТО</h3><p>Регламентное обслуживание с подбором масел и фильтров под ваш мотор.</p></article>
+        <article class="srv reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 16l2-5c.4-1 1.2-1.5 2.2-1.5h8.6c1 0 1.8.5 2.2 1.5l2 5M5 16h14v3h-2.5M5 16v3h2.5M7.5 19h9"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M14 6l4-3M16 8l4-1.5"/></svg></div><h3>Кузов и покраска</h3><p>Кузовной ремонт, покраска и полировка — вернём машине вид.</p></article>
+        <article class="srv reveal" style="--d:.08s"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg></div><h3>Шиномонтаж</h3><p>Сезонная переобувка, балансировка, ремонт проколов.</p></article>
+        <article class="srv reveal" style="--d:.16s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 4h7a3 3 0 0 1 3 3v7H7zM7 14l-2 6M17 14l2 6M7 14h10M9 7h5"/></svg></div><h3>Перетяжка салона</h3><p>Обновим руль, сиденья и элементы интерьера.</p></article>
+        <article class="srv reveal" style="--d:.24s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>Тюнинг</h3><p>Доработки и допоборудование — обсудим задачу и предложим решение.</p></article>
+      </div>
+      <div class="srv-note reveal">🔧 Не нашли свою задачу? Напишите нам — разберёмся и с нестандартным случаем. Также подбираем <b>автосервисное и гаражное оборудование</b>. <a href="https://wa.me/79296459609" target="_blank" rel="noopener">Спросить в WhatsApp →</a></div>
+    </div>
+  </section>
+
+  <div class="checker" aria-hidden="true"></div>
+
+  <!-- почему мы -->
+  <section class="why" id="why">
+    <div class="wrap why-grid">
+      <div>
+        <span class="kicker reveal">Подход</span>
+        <h2 class="h2 reveal">Честный сервис — <em>наша схема</em> работы</h2>
+        <div class="why-list">
+          <div class="why-item reveal"><div class="n">01</div><div><h3>Цена и сроки — до начала работ</h3><p>Приступаем только после того, как обговорим с вами стоимость и время.</p></div></div>
+          <div class="why-item reveal" style="--d:.08s"><div class="n">02</div><div><h3>Никаких навязанных работ</h3><p>Нашли дополнительную неисправность? Сначала сообщим вам и спросим, чинить ли.</p></div></div>
+          <div class="why-item reveal" style="--d:.16s"><div class="n">03</div><div><h3>Диагноз перепроверяем</h3><p>Изучаем «симптомы», ставим предварительный диагноз и подтверждаем его на точном оборудовании.</p></div></div>
+          <div class="why-item reveal" style="--d:.24s"><div class="n">04</div><div><h3>Мультибренд</h3><p>Знаем характерные неисправности разных марок и моделей.</p></div></div>
+          <div class="why-item reveal" style="--d:.32s"><div class="n">05</div><div><h3>Удобно всем</h3><p>Оплата наличными, переводом на карту или по QR-коду. Есть пандус. Приём по записи — без очередей.</p></div></div>
+        </div>
+      </div>
+      <div class="why-visual reveal">
+        <!-- Фото цеха: assets/workshop.webp -->
+        <div class="ph">📷 Здесь будет фото вашего цеха<br><small>assets/workshop.webp</small></div>
+        <img src="assets/workshop.webp" alt="Цех FixMyCar: автомобиль на подъёмнике" onerror="this.remove()">
+        <div class="float-card"><div class="big">5,0</div><small><b>★ Лучшая оценка</b><br>132 оценки · 54 отзыва на Яндекс.Картах</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- как работаем -->
+  <section id="process">
+    <div class="wrap">
+      <span class="kicker reveal">Процесс</span>
+      <h2 class="h2 reveal">Как проходит <em>пит-стоп</em> вашего авто</h2>
+      <div class="steps" id="steps">
+        <div class="line-fill" aria-hidden="true"></div>
+        <div class="step reveal"><div class="dot">01</div><h3>Заявка</h3><p>WhatsApp или звонок. Опишите симптомы — подскажем, что делать.</p></div>
+        <div class="step reveal" style="--d:.12s"><div class="dot">02</div><h3>Диагностика</h3><p>Изучаем «симптомы» и перепроверяем диагноз на оборудовании.</p></div>
+        <div class="step reveal" style="--d:.24s"><div class="dot">03</div><h3>Согласование</h3><p>Озвучиваем цену и сроки. Начинаем только после вашего «ок».</p></div>
+        <div class="step reveal" style="--d:.36s"><div class="dot">04</div><h3>Ремонт</h3><p>Дополнительные находки — только через согласование с вами.</p></div>
+        <div class="step reveal" style="--d:.48s"><div class="dot">05</div><h3>Выдача</h3><p>Показываем результат, отвечаем на вопросы. Оплата как удобно.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- стоимость: без прайса, расчёт по запросу -->
+  <section id="prices">
+    <div class="wrap">
+      <span class="kicker reveal">Стоимость</span>
+      <h2 class="h2 reveal">Точная смета — <em>до начала работ</em></h2>
+      <p class="sub reveal">Мы не публикуем «средние» цены: стоимость зависит от модели и характера неисправности.</p>
+      <div class="quote reveal">
+        <div>
+          <h3>Как мы считаем цену</h3>
+          <p>Диагностируем автомобиль на оборудовании, озвучиваем точную стоимость и сроки — и приступаем только после вашего согласия. Никаких дополнительных работ без согласования.</p>
+        </div>
+        <div class="quote-cta">
+          <a class="btn btn-acc magnetic" href="https://wa.me/79296459609?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%B0." target="_blank" rel="noopener">Узнать стоимость в WhatsApp</a>
+          <a class="btn btn-ghost magnetic" href="tel:+79166810289">Позвонить</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- галерея -->
+  <section id="gallery">
+    <div class="wrap">
+      <span class="kicker reveal">Наш сервис</span>
+      <h2 class="h2 reveal">Заезжайте — <em>покажем всё</em> сами</h2>
+      <!-- Фото: assets/yard.webp, assets/gate.webp, assets/workshop.webp -->
+      <div class="gal-grid">
+        <figure class="g-item reveal"><img src="assets/yard.webp" alt="Территория автотехцентра FixMyCar" onerror="this.closest('.g-item').classList.add('noimg');this.remove()"><div class="ph">📷 Фото территории<br><small>assets/yard.webp</small></div><figcaption class="cap">Территория промбазы на ул. Хабарова</figcaption></figure>
+        <figure class="g-item reveal" style="--d:.1s"><img src="assets/gate.webp" alt="Въездные ворота FixMyCar с вывеской" onerror="this.closest('.g-item').classList.add('noimg');this.remove()"><div class="ph">📷 Фото ворот с вывеской<br><small>assets/gate.webp</small></div><figcaption class="cap">Ворота №3 — наш ориентир «место встречи»</figcaption></figure>
+        <figure class="g-item reveal" style="--d:.2s"><img src="assets/workshop.webp" alt="Ремонтный цех с подъёмником" onerror="this.closest('.g-item').classList.add('noimg');this.remove()"><div class="ph">📷 Фото цеха<br><small>assets/workshop.webp</small></div><figcaption class="cap">Цех: пост подъёмника и верстак</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- отзывы -->
+  <section class="rev-band" id="reviews">
+    <div class="wrap">
+      <div class="stars" id="stars" aria-label="Рейтинг 5 из 5">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+      </div>
+      <div class="big-rate reveal">5,0</div>
+      <p class="reveal">132 оценки и 54 отзыва на Яндекс.Картах — читайте реальные истории клиентов</p>
+      <a class="btn btn-acc magnetic reveal" href="https://yandex.ru/maps/org/fixmycar/12194306022/reviews/" target="_blank" rel="noopener">Читать отзывы на Яндексе</a>
+    </div>
+  </section>
+
+  <!-- запись -->
+  <section id="booking">
+    <div class="wrap book-grid">
+      <div class="book-info">
+        <span class="kicker reveal">Запись</span>
+        <h2 class="h2 reveal">Запишитесь <em>за минуту</em></h2>
+        <p class="sub reveal">Заполните форму — откроется WhatsApp с готовым сообщением. Мы ответим и подберём время.</p>
+        <ul class="book-perks">
+          <li class="reveal"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Приём по предварительной записи — без очередей</li>
+          <li class="reveal" style="--d:.08s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ответим в рабочее время: пн–пт 10:00–19:00</li>
+          <li class="reveal" style="--d:.16s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Срочно? Звоните: <a href="tel:+79166810289" style="color:var(--acc)">+7 (916) 681-02-89</a></li>
+        </ul>
+      </div>
+      <form id="bookForm" class="reveal" novalidate>
+        <div class="f-row">
+          <div class="field"><label for="fName">Ваше имя</label><input id="fName" name="name" type="text" placeholder="Иван" autocomplete="name"></div>
+          <div class="field"><label for="fPhone">Телефон *</label><input id="fPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></div>
+        </div>
+        <div class="f-row">
+          <div class="field"><label for="fCar">Автомобиль</label><input id="fCar" name="car" type="text" placeholder="Kia Rio, 2019"></div>
+          <div class="field"><label for="fSrv">Услуга</label>
+            <select id="fSrv" name="service">
+              <option>Диагностика</option><option>Ремонт двигателя</option><option>Ходовая / подвеска</option><option>Тормозная система</option><option>Замена масла / ТО</option><option>Кузов и покраска</option><option>Шиномонтаж</option><option>Перетяжка салона</option><option>Тюнинг</option><option>Другое</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="fMsg">Что случилось?</label><textarea id="fMsg" name="message" placeholder="Опишите симптомы: стук спереди справа на кочках…"></textarea></div>
+        <button type="submit" class="btn btn-acc">Отправить заявку в WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных</small>
+      </form>
+    </div>
+  </section>
+
+  <div class="checker" aria-hidden="true"></div>
+
+  <!-- контакты -->
+  <section id="contacts">
+    <div class="wrap">
+      <span class="kicker reveal">Контакты</span>
+      <h2 class="h2 reveal">Найти нас <em>просто</em></h2>
+      <p class="sub reveal">Промбаза на ул. Хабарова: ориентируйтесь на вывеску «Fix My Car — место встречи» на воротах №3, бокс 3.</p>
+      <div class="ct-grid">
+        <div class="ct-cards">
+          <div class="ct reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h3>Адрес</h3><p>Москва, г. Московский, ул. Хабарова, вл9, стр. 3</p><small>3-й бокс · 1 этаж · ворота №3 · м. Филатов луг (~3 км)</small></div></div>
+          <a class="ct reveal" style="--d:.08s" href="tel:+79166810289"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></div><div><h3>Телефон</h3><p>+7 (916) 681-02-89</p><small>Звоните в рабочее время</small></div></a>
+          <a class="ct reveal" style="--d:.16s" href="https://wa.me/79296459609" target="_blank" rel="noopener"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.5 2.5 3.5 5.5 6 6l1.5-1.5-2-1.5-1 .5c-1-.5-2-1.5-2.5-2.5l.5-1-1.5-2z"/></svg></div><div><h3>WhatsApp</h3><p>Написать в мессенджер</p><small>Пришлите фото/видео проблемы — так быстрее поймём задачу</small></div></a>
+          <div class="ct reveal" style="--d:.24s"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div><h3>Режим работы</h3><p>пн–пт 10:00–19:00</p><small>сб 10:00–17:00 по записи · вс — выходной</small></div></div>
+        </div>
+        <div class="map reveal">
+          <!-- Центр и метка заданы координатами объекта (55.597072, 37.358588), а не поиском по id -->
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=37.358588%2C55.597072&pt=37.358588,55.597072,pm2orm&z=16" title="FixMyCar на Яндекс.Картах — Московский, ул. Хабарова, вл9" loading="lazy" allowfullscreen></iframe>
+          <div class="map-actions">
+            <a class="map-btn" href="https://yandex.ru/maps/org/fixmycar/12194306022/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>Открыть в Яндекс.Картах</a>
+            <a class="map-btn" href="https://yandex.ru/maps/?rtext=~55.597072%2C37.358588&rtt=auto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Маршрут на машине</a>
+            <a class="map-btn" href="https://2gis.ru/moscow/firm/70000001053752125" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Открыть в 2ГИС</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a href="#top" class="logo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6L14.5 12l-2.5-2.5 2.7-3.2z"/></svg>FIX<b>MY</b>CAR</a>
+      <nav class="ft-links" aria-label="Ссылки в подвале">
+        <a href="#services">Услуги</a><a href="#prices">Стоимость</a><a href="#booking">Запись</a>
+        <a href="https://yandex.ru/maps/org/fixmycar/12194306022/" target="_blank" rel="noopener">Мы на Яндекс.Картах</a>
+        <a href="https://wa.me/79296459609" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+    <div class="ft-bottom">
+      <span>© <span id="year"></span> FixMyCar · Московский, ул. Хабарова, вл9</span>
+      <span>Информация на сайте не является публичной офертой</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab-wa" href="https://wa.me/79296459609?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20FixMyCar." target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+</a>
+<button class="to-top" id="toTop" aria-label="Наверх">
+  <svg class="ring" viewBox="0 0 52 52"><circle id="ringFill" cx="26" cy="26" r="24"/></svg>
+  <svg class="arr" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Шапка + кнопка наверх */
+var header=$("#header"),toTop=$("#toTop"),ring=$("#ringFill"),CIRC=151;
+function onScroll(){
+  var y=window.scrollY||document.documentElement.scrollTop;
+  header.classList.toggle("scrolled",y>10);
+  toTop.classList.toggle("show",y>600);
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  ring.style.strokeDashoffset=String(CIRC*(1-(h>0?y/h:0)));
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})});
+
+/* Мобильное меню */
+var burger=$("#burger");
+function closeMenu(){document.body.classList.remove("menu-open");burger.setAttribute("aria-expanded","false");}
+burger.addEventListener("click",function(){
+  var open=document.body.classList.toggle("menu-open");
+  burger.setAttribute("aria-expanded",String(open));
+});
+$$("#mMenu a").forEach(function(a){a.addEventListener("click",closeMenu)});
+
+/* Появление блоков */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+  });
+},{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+$$(".reveal").forEach(function(el){io.observe(el)});
+io.observe($("#steps"));io.observe($("#stars"));
+
+/* Счётчики */
+function animateCount(el){
+  var target=parseFloat(el.getAttribute("data-count")),dec=parseInt(el.getAttribute("data-dec")||"0",10);
+  if(reduced){el.textContent=target.toFixed(dec).replace(".",",");return;}
+  var start=null,D=1400;
+  function step(ts){
+    if(!start)start=ts;
+    var k=Math.min((ts-start)/D,1),e=1-Math.pow(1-k,3);
+    el.textContent=(target*e).toFixed(dec).replace(".",",");
+    if(k<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var ioC=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){animateCount(en.target);ioC.unobserve(en.target);}});
+},{threshold:.6});
+$$("[data-count]").forEach(function(el){ioC.observe(el)});
+
+/* Активный пункт меню */
+var secs=["services","why","process","prices","contacts"].map(function(id){return document.getElementById(id)});
+var links=$$(".nav-links a");
+var ioN=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id)});
+    }
+  });
+},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(function(s){if(s)ioN.observe(s)});
+
+/* Параллакс в hero */
+var hero=$("#hero");
+if(!reduced&&window.matchMedia("(pointer:fine)").matches){
+  hero.addEventListener("mousemove",function(e){
+    var r=hero.getBoundingClientRect();
+    hero.style.setProperty("--mx",((e.clientX-r.left)/r.width-.5).toFixed(3));
+    hero.style.setProperty("--my",((e.clientY-r.top)/r.height-.5).toFixed(3));
+  });
+}
+
+/* Магнитные кнопки */
+if(!reduced&&window.matchMedia("(pointer:fine)").matches){
+  $$(".magnetic").forEach(function(btn){
+    btn.addEventListener("mousemove",function(e){
+      var r=btn.getBoundingClientRect();
+      btn.style.transform="translate("+((e.clientX-r.left-r.width/2)*.12)+"px,"+((e.clientY-r.top-r.height/2)*.25)+"px)";
+    });
+    btn.addEventListener("mouseleave",function(){btn.style.transform=""});
+  });
+}
+
+/* Бегущая строка: дублируем содержимое для бесшовности */
+var track=$("#marqueeTrack");track.innerHTML+=track.innerHTML;
+
+/* Тост */
+var toast=$("#toast"),toastTimer=null;
+function showToast(msg){
+  toast.textContent=msg;toast.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show")},4000);
+}
+
+/* Форма → WhatsApp */
+$("#bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var phone=$("#fPhone"),digits=phone.value.replace(/\D/g,"");
+  if(digits.length<6){
+    phone.classList.add("err");phone.focus();
+    showToast("Укажите телефон — иначе мы не сможем ответить 🙂");
+    setTimeout(function(){phone.classList.remove("err")},600);
+    return;
+  }
+  var name=$("#fName").value.trim()||"—",car=$("#fCar").value.trim()||"—",srv=$("#fSrv").value,msg=$("#fMsg").value.trim()||"—";
+  var text="Здравствуйте! Заявка с сайта FixMyCar.\n\nИмя: "+name+"\nТелефон: "+phone.value.trim()+"\nАвтомобиль: "+car+"\nУслуга: "+srv+"\nКомментарий: "+msg;
+  window.open("https://wa.me/79296459609?text="+encodeURIComponent(text),"_blank","noopener");
+  showToast("Открываем WhatsApp — осталось нажать «Отправить» ✅");
+  this.reset();
+});
+
+/* Год в подвале */
+$("#year").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
